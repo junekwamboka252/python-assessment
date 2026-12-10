@@ -131,6 +131,63 @@ class Restaurant:
         })
 
 
+class Inventory:
+
+    def __init__(self):
+        self.items = {}
+
+    # Add a new item
+    def add_item(self, item_id, item_name, stock_count, price):
+        self.items[item_id] = {
+            "item_name": item_name,
+            "stock_count": stock_count,
+            "price": price
+        }
+
+    # Update an existing item
+    def update_item(self, item_id, item_name=None, stock_count=None, price=None):
+
+        if item_id in self.items:
+
+            if item_name is not None:
+                self.items[item_id]["item_name"] = item_name
+
+            if stock_count is not None:
+                self.items[item_id]["stock_count"] = stock_count
+
+            if price is not None:
+                self.items[item_id]["price"] = price
+
+        else:
+            print("Item not found.")
+
+    # Check item details
+    def check_item_details(self, item_id):
+
+        if item_id in self.items:
+            return self.items[item_id]
+
+        else:
+            return "Item not found."
+
+
+
+my_inventory = Inventory()
+
+# Add items
+my_inventory.add_item(101, "Laptop", 10, 50000)
+my_inventory.add_item(102, "Mouse", 20, 1500)
+my_inventory.add_item(103, "Keyboard", 15, 2500)
+
+# Update an item
+my_inventory.update_item(101, stock_count=8)
+
+# Check item details
+print(my_inventory.check_item_details(101))
+
+print(my_inventory.items)
+
+
 
 
 
